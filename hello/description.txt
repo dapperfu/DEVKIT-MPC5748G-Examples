@@ -1,0 +1,3 @@
+DEVKIT-MPC5748G board: Simple example to turn LEDs
+*Turns on the the DS4, DS6 and DS8 LEDs using different cores
+*Outputs FIRC clock on port pin

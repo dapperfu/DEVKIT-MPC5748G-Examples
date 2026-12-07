@@ -3,8 +3,6 @@
 	<name>spi_Z4_2</name>
 	<comment></comment>
 	<projects>
-		<project>spi_Z4_1</project>
-		<project>spi_Z2_3</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

@@ -3,8 +3,6 @@
 	<name>reg_protection_Z2_3</name>
 	<comment></comment>
 	<projects>
-		<project>reg_protection_Z4_1</project>
-		<project>reg_protection_Z4_2</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

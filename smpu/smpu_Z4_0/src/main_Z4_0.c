@@ -12,6 +12,7 @@
 /* ---   -----------          ----------    ---------------------            */
 /* 1.0	  b01802 			  17 Mar 2015	Initial Version					 */
 /* 1.2	  K Shah			  05 Apr 2016   Ported to S32DS					 */
+/* 1.3	  K Zemskov			  28 Dec 2016   Updated for RAM Configuration	 */
 /*****************************************************************************/
 
 #include "derivative.h" /* include peripheral declarations */
@@ -32,13 +33,23 @@ void hw_init(void)
 	/* enable core 1 in all modes */
 	MC_ME.CCTL[2].R = 0x00FE;
 	/* Set Start address for core 1: Will reset and start */
+#if defined(START_FROM_FLASH)
 	MC_ME.CADDR[2].R = 0x11d0000 | 0x1;
+#else
+	MC_ME.CADDR[2].R = 0x40040000 | 0x1;
+#endif /* defined(START_FROM_FLASH) */ 
+
 #endif	
 #if defined(TURN_ON_CPU2)
 	/* enable core 2 in all modes */
 	MC_ME.CCTL[3].R = 0x00FE;
 	/* Set Start address for core 2: Will reset and start */
+#if defined(START_FROM_FLASH)
 	MC_ME.CADDR[3].R = 0x13a0000 | 0x1;
+#else
+	MC_ME.CADDR[3].R = 0x40080000 | 0x1;
+#endif /* defined(START_FROM_FLASH) */ 
+
 #endif
 	MC_ME.MCTL.R = (mctl & 0xffff0000ul) | KEY_VALUE1;
 	MC_ME.MCTL.R =  mctl; /* key value 2 always from MCTL */
@@ -66,7 +77,7 @@ int main(void)
 
 	/* Read from last 4kB SRAM - this access will not trigger any exception */
 	/* Verify the read value in Variables Window */
-   	uint32_t *mem_ptr = (uint32_t *)0x400bf000;
+	uint32_t __attribute__((unused)) *mem_ptr = (uint32_t *)0x400bf000;
 
 
 	for(;;) {	   

@@ -66,8 +66,6 @@ int main(void)
                              	/* Configuration occurs after mode transition */
 	system160mhz();            	/* sysclk=160MHz, dividers configured, mode transition*/
 
-	hw_init();
-
   	initLINFlexD_2( 80, 57600 );/* Initialize LINFlex2: UART Mode 80MHz, 57600 Baud */
   	testLINFlexD_2();			/* Display a message on the terminal */
 //  	initLINFlexD_1( 80, 57600 );/* Initialize LINFlex1: UART Mode 80MHz, 57600 Baud */

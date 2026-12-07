@@ -42,19 +42,80 @@ SECTIONS
     .text : 
     {
       *(.text.startup)
-      *(.text)
-      *(.init)
+      *(.text)      
       *(.text.*)
+      KEEP (*(.init))
+      KEEP (*(.fini))            
       . = ALIGN(16);
     } > m_text
-    
+      
+    .ctors :
+    {
+      __CTOR_LIST__ = .;
+      /* gcc uses crtbegin.o to find the start of
+         the constructors, so we make sure it is
+         first.  Because this is a wildcard, it
+         doesn't matter if the user does not
+         actually link against crtbegin.o; the
+         linker won't look for a file to match a
+         wildcard.  The wildcard also means that it
+         doesn't matter which directory crtbegin.o
+         is in.  */
+      KEEP (*crtbegin.o(.ctors))
+      KEEP (*crtbegin?.o(.ctors))
+      /* We don't want to include the .ctor section from
+         from the crtend.o file until after the sorted ctors.
+         The .ctor section from the crtend file contains the
+         end of ctors marker and it must be last */
+      KEEP (*(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors))
+      KEEP (*(SORT(.ctors.*)))
+      KEEP (*(.ctors))
+      __CTOR_END__ = .;
+    } > m_text
+
+    .dtors :
+    {
+      __DTOR_LIST__ = .;
+      KEEP (*crtbegin.o(.dtors))
+      KEEP (*crtbegin?.o(.dtors))
+      KEEP (*(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors))
+      KEEP (*(SORT(.dtors.*)))
+      KEEP (*(.dtors))
+      __DTOR_END__ = .;
+    } > m_text
+        
+    .preinit_array :
+    {
+      PROVIDE_HIDDEN (__preinit_array_start = .);
+      KEEP (*(.preinit_array*))
+      PROVIDE_HIDDEN (__preinit_array_end = .);
+    } > m_text
+
+    .init_array :
+    {
+      PROVIDE_HIDDEN (__init_array_start = .);
+      KEEP (*(SORT(.init_array.*)))
+      KEEP (*(.init_array*))
+      PROVIDE_HIDDEN (__init_array_end = .);
+    } > m_text
+
+    .fini_array :
+    {
+      PROVIDE_HIDDEN (__fini_array_start = .);
+      KEEP (*(SORT(.fini_array.*)))
+      KEEP (*(.fini_array*))
+      PROVIDE_HIDDEN (__fini_array_end = .);
+    } > m_text
+          
     .rodata :
     {
       *(.rodata)
       *(.rodata.*)
     } > m_text
     
-    
+    .eh_frame_hdr : { *(.eh_frame_hdr) } > m_text
+    .eh_frame     : { KEEP (*(.eh_frame)) } > m_text    
+   
 	.data   : 
 	{
 	  *(.data)
@@ -94,6 +155,8 @@ SECTIONS
     .stack (NOLOAD) : ALIGN(16) 
     {
       __HEAP = . ;
+      PROVIDE (_end = . );
+      PROVIDE (end = . );            
       . += __HEAP_SIZE ;
       __HEAP_END = . ;
       _stack_end = . ;

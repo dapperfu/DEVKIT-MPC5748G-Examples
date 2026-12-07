@@ -55,7 +55,7 @@ int main(void)
 	ENET_UDP_Driver_Init();
 	//Enable the Receiver Interrupt
 	ENET_Driver_Rx_Init();
-	int i,j;
+	int j;
 	uint8_t testData[2] = "HI";/* Declare and Initialize the data buffer with some data */
 	while(1)
 	{

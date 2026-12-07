@@ -3,8 +3,6 @@
 	<name>hello_Z2_3</name>
 	<comment></comment>
 	<projects>
-		<project>hello_Z4_1</project>
-		<project>hello_Z4_2</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

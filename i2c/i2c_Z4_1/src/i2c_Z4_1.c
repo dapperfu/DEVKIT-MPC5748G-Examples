@@ -73,18 +73,13 @@ int main(void)
 	initI2C_2(); /* I2C2 module configured as a Slave and in Receive mode */
 
 	/* Transmit Address */
-	transmit_addr_master_I2C_1(0x01);
-	data = receive_slave_I2C_2();
-
-	if(data == 1)
-	{
-		SIUL2.MSCR[PA10].B.OBE = 1;  /* Pad PA10 (10): OBE=1. On EVB active low DS4 LED */
-	}
+	transmit_addr_master_I2C_1(0xFE);
+	receive_addr_slave_I2C_2();
 
 	while(1)
 	{
 		transmit_data_master_I2C_1('H');
-		data = receive_slave_I2C_2();
+		data = receive_data_slave_I2C_2();
 		if(data == 'H')
 		{
 			SIUL2.MSCR[PA10].B.OBE ^= 1;  /* Pad PA10 (10): OBE=OBE xor 1. On EVB active low DS4 LED */

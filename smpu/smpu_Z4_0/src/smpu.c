@@ -54,16 +54,18 @@ void initSMPU(void)
     // SRAM used by all cores (768kB - 4 kB)
     SMPU_1.RGD[0].WORD0.R = 0x40000000;         /* Start address */
     SMPU_1.RGD[0].WORD1.R = 0x400befff;         /* End address */
-    SMPU_1.RGD[0].WORD2.FMT0.R = 0xc3ffff00; 	/* rw set for masters: M0, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13 */
+    SMPU_1.RGD[0].WORD2.FMT0.R = 0xffffff00; 	/* rw set for masters: M0, M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13 */
     SMPU_1.RGD[0].WORD5.B.VLD = 1;              /* Enable descriptor[0] */
 
     // SRAM used by all cores (last 4kB)
     SMPU_1.RGD[1].WORD0.R = 0x400bf000;         /* Start address */
     SMPU_1.RGD[1].WORD1.R = 0x400bffff;         /* End address */
-    SMPU_1.RGD[1].WORD2.FMT0.R = 0x83ffff00; 	/* Read only for M0, rw set for masters: M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13 */
+    SMPU_1.RGD[1].WORD2.FMT0.R = 0xbfffff00; 	/* Read only for M0, rw set for masters: M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13 */
     SMPU_1.RGD[1].WORD5.B.VLD = 1;				/* Enable descriptor[1] */
 
     // global enable of both MPUs
     SMPU_0.CES0.B.GVLD =1;
     SMPU_1.CES0.B.GVLD =1;
 }
+
+

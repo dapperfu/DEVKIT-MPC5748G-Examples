@@ -7,7 +7,6 @@
 void initTCDs(void);
 void init_edma_channel_arbitration(void);
 
-#pragma alignvar (16)
-extern uint8_t TCD0_Destination[];
+extern uint8_t TCD0_Destination[]  __attribute__((aligned(16)));
 
 #endif /* _EDMA_H */

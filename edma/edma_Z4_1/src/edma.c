@@ -7,11 +7,9 @@
 #include "edma.h"
 
 uint8_t TCD0_SourceData[] = {"Hello World\n"};
-#pragma alignvar (16)          /* Align for cache inhibit variable with SMPU */
-uint8_t TCD0_Destination[13]; 
-#pragma alignvar (16)
+uint8_t TCD0_Destination[13] __attribute__((aligned(16))); /* Align for cache inhibit variable with SMPU */
 
-uint8_t TCD1_SourceData[] = {0x1,0x0,0x1,0x0,0x1,0x0,0x1,0x0,0x1,0x0,0x1,0x0}; 
+uint8_t TCD1_SourceData[] __attribute__((aligned(16))) = {0x1,0x0,0x1,0x0,0x1,0x0,0x1,0x0,0x1,0x0,0x1,0x0};
 
 void initTCDs(void) {                 /* Transfer string to port pin output */
 

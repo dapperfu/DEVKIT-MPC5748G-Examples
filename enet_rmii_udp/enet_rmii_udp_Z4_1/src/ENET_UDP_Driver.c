@@ -28,6 +28,9 @@
 #define NUM_RXBDS 2
 #define NUM_TXBDS 2
 
+/* Using Ethernet 0 */
+#define ENET ENET_0
+
 /**********************************************************************************************
 * External objects
 **********************************************************************************************/
@@ -345,7 +348,7 @@ void ENET_Rx_Handler(){
     rxBD = getActiveRxBD();
     
     // If the data buffer has not been filled do nothing
-    if (rxBD->status0 & RX_BD_S0_E == RX_BD_S0_E) return;
+    if ((rxBD->status0 & RX_BD_S0_E) == RX_BD_S0_E) return;
     
     // Extract the frame
     rxFrame = (EthernetFrame *) rxBD->data;
@@ -356,11 +359,11 @@ void ENET_Rx_Handler(){
             break;
         case IPv4:
             counter.ipv4++;
-            ENET_IPv4_Handler((&(rxFrame->length)+1)); // ERROR
+            ENET_IPv4_Handler((IPv4_Message *)(&(rxFrame->length)+1)); // ERROR
             break;
         case ARP:
             counter.arp++;
-            ENET_ARP_Handler((&(rxFrame->length)+1));  // ERROR
+            ENET_ARP_Handler((ARP_Message *)(&(rxFrame->length)+1));  // ERROR
             break;
         case IPv6:
             counter.ipv6++;
@@ -394,20 +397,17 @@ void ENET_Rx_Handler(){
 }
 
 void ENET_IPv4_Handler(IPv4_Message *msg){
-    uint32_t i;
-    
     // Ensure we have an IPv4 datagram with no options field
     if (msg->ver_ihl != 0x45) 
         return;
     
     if (msg->prot == ICMP)
-        ENET_ICMP_Handler((&(msg->dest)+1));
+        ENET_ICMP_Handler((ICMP_Message *)(&(msg->dest)+1));
     
     return;
 }
 
 void ENET_ICMP_Handler (ICMP_Message *msg){
-    uint32_t i = 0;
     if (msg->type == 8 && msg->code == 0){
         
     };
@@ -418,7 +418,6 @@ void ENET_ICMP_Handler (ICMP_Message *msg){
 }
 
 void ENET_ARP_Handler(ARP_Message *msg){
-    uint32_t i;
     // Make sure the MAC and IP addresses are correct length
     if ((msg->hlen == 6) && (msg->plen == 4)){
         // ARP request
@@ -427,6 +426,8 @@ void ENET_ARP_Handler(ARP_Message *msg){
             if (*(uint32_t *) msg->tpa == *(uint32_t *)local_IP){
                 ENET_frame_Tx(ARP_packet, ARP_PACKET_LEN, ARP, ARP_packet, 0);
                 #if 0
+                {
+                uint32_t i;
                 /**
                 START OF PACKET Tx CODE
                 **/
@@ -459,7 +460,8 @@ void ENET_ARP_Handler(ARP_Message *msg){
                 /**
                 END OF PACKET Tx CODE
                 **/
-                #endif 0
+                }
+                #endif
             }
         }
     } 
@@ -559,7 +561,7 @@ Install the interrupt handler and enable interrupts on Rx frame
 void ENET_Driver_Rx_Init(){
     // Install the receive frame interrupt handler 
 //    INTC_InstallINTCInterruptHandler(ENET_Rx_Handler, 218, CPU0, 1);
-    INTC.PSR[211].B.PRC_SELN = 0x8;  /* IRQ sent to Core 0 */
+    INTC.PSR[211].B.PRC_SELN0  = 0x8;  /* IRQ sent to Core 0 */
     INTC.PSR[211].B.PRIN =10;        /* IRQ priority = 10 (15 = highest) */
 
 
@@ -609,7 +611,7 @@ void ENET_frame_Tx(uint8_t *pkt, uint16_t head_len, uint16_t type, uint8_t *data
         }
         
         /* Change frame sizes on the packet before transmitting */
-        TxBuffer[nextTxBD][16] = (head_len - ETH_HEADER_LEN + data_len + 4 >> 8) & 0xFF;			/* Set the IPV4 frame length on the packet, high byte */
+        TxBuffer[nextTxBD][16] = ((head_len - ETH_HEADER_LEN + data_len + 4) >> 8) & 0xFF;			/* Set the IPV4 frame length on the packet, high byte */
         TxBuffer[nextTxBD][17] = (head_len - ETH_HEADER_LEN + data_len + 4) & 0xFF;				/* Set the IPV4 frame length on the packet, low byte */
         
         // Check the IPv4 protocol field
@@ -617,7 +619,7 @@ void ENET_frame_Tx(uint8_t *pkt, uint16_t head_len, uint16_t type, uint8_t *data
             case ICMP:
             
             case UDP:
-            	TxBuffer[nextTxBD][38] = (UDP_HEADER_SIZE + data_len >> 8) & 0xFF;			/* Set the UDP frame length on the packet, high byte */
+            	TxBuffer[nextTxBD][38] = ((UDP_HEADER_SIZE + data_len) >> 8) & 0xFF;			/* Set the UDP frame length on the packet, high byte */
                 TxBuffer[nextTxBD][39] = (UDP_HEADER_SIZE + data_len) & 0xFF;				/* Set the UDP frame length on the packet, low byte */	
                 break;
             case TCP:

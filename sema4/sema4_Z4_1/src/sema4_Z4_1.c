@@ -61,7 +61,7 @@ int main(void)
 	uint32_t z4a_PIR_reg;
 
 	system160mhz();          	/* sysclk=160MHz, dividers configured, mode trans*/
-	hw_init();
+
 	initGPIO();              	/* Initialize LED, buttons & other general purpose pins on NXP EVB */
 
 	SEMA42.RSTGT.W.R = 0xE200;  /* Reset ALL Semaphores Gates 1st write */

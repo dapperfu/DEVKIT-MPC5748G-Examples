@@ -1,0 +1,3 @@
+MPC5748G-LCEVB board: ENet RMII UDP example
+*Continuously transmits the UDP packets of length 2
+*Llistens to the input packets using receive interrupt

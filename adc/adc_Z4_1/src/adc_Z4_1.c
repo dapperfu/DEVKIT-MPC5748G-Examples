@@ -67,7 +67,6 @@ int main(void)
 		            		   PLLDIG: LOLIE=1, PLLCAL3=0x09C3_C000, no sigma-delta, 160MHz
 		            		   MC_ME.DRUN_MC: configures sysclk = PLL
 		            		   Mode transition: re-enters DRUN mode */
-	hw_init();				/* Enable all Cores in all run modes */
 	LED_Config();           /* Assign LED ports on NXP EVB as GPIO outputs*/
 
 	ADC1_PadConfig_ChanSelect();	/* Configure ADC pads & select scan channel */

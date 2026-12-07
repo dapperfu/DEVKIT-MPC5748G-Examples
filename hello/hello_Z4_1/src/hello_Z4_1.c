@@ -54,8 +54,6 @@ int main(void)
 {
 	xcptn_xmpl ();              /* Configure and Enable Interrupts */
 
-	hw_init();
-
 	memory_config_16mhz(); 		/* Configure wait states, flash master access, etc. */
 
 	SIUL2.MSCR[PA10].B.OBE = 1;  /* Pad PA10 (10): OBE=1. On EVB active low DS4 LED */

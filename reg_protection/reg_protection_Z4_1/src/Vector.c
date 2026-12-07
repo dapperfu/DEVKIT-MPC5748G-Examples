@@ -69,7 +69,8 @@ PPCASMF( e_b   IVOR7_Vector );
 
 PPCASMF(.align 4);
 PPCASMF( IVOR8_Vector: );
-PPCASMF( e_b   IVOR8_Vector );
+PPCASMF( se_illegal );  /* for semihosting support  */
+PPCASMF( se_rfi );
 
 PPCASMF(.align 4);
 PPCASMF( IVOR9_Vector: );

@@ -1,0 +1,4 @@
+DEVKIT-MPC5748G board: Simple example for Interrupts usage
+*Includes functionality of "hello+pll" project
+*Introduces to the Interrupts
+*Uses PIT and Software interrupts

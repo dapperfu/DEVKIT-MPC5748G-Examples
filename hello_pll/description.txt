@@ -1,0 +1,4 @@
+DEVKIT-MPC5748G board: Simple example to configure clocks
+*Includes functionality of "hello" project
+*Configures the system clock to 160 MHz
+*Configures different clock groups

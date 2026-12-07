@@ -3,8 +3,6 @@
 	<name>bctu_pit_adc_Z4_2</name>
 	<comment></comment>
 	<projects>
-		<project>bctu_pit_adc_Z4_1</project>
-		<project>bctu_pit_adc_Z2_3</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

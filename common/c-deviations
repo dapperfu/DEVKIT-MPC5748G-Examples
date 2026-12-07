@@ -1,0 +1,94 @@
+# Translation units that cannot be compiled as C89 with -Wall -Wextra -Werror.
+# One vendor file per line: path, replacement flags, reason. Tab separated.
+# Paths are relative to the repository root.
+# Flags are appended after -std=c89, so a later -std= wins.
+# New files written for this build are not listed here.
+SingleElf_MPC5748G/src/single_Z2_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+SingleElf_MPC5748G/src/single_Z4_0.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+SingleElf_MPC5748G/src/single_Z4_1.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+adc/adc_Z2_3/src/adc_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+adc/adc_Z4_1/src/adc.c	-Wno-comment	Vendor code uses // comments.
+adc/adc_Z4_1/src/adc_Z4_1.c	-Wno-comment	Vendor code uses // comments.
+adc/adc_Z4_2/src/adc_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+bctu_pit_adc/bctu_pit_adc_Z2_3/src/bctu_pit_adc_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+bctu_pit_adc/bctu_pit_adc_Z4_1/src/adc.c	-Wno-comment	Vendor code uses // comments.
+bctu_pit_adc/bctu_pit_adc_Z4_1/src/bctu_pit_adc_Z4_1.c	-Wno-comment	Vendor code uses // comments.
+bctu_pit_adc/bctu_pit_adc_Z4_2/src/bctu_pit_adc_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+common/src/mode.c	-Wno-comment	Vendor code uses // comments.
+edma/edma_Z2_3/src/edma_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+edma/edma_Z4_1/src/edma.c	-Wno-comment -Wno-header-guard	Vendor code uses // comments.; Vendor header guard macro does not match the guard name.
+edma/edma_Z4_1/src/edma_Z4_1.c	-Wno-comment -Wno-header-guard -Wno-bitwise-instead-of-logical	Vendor code uses // comments.; Vendor header guard macro does not match the guard name.; Vendor code uses bitwise | on boolean values.
+edma/edma_Z4_1/src/mode.c	-Wno-comment	Vendor code uses // comments.
+edma/edma_Z4_1/src/smpu.c	-Wno-comment -Wno-header-guard	Vendor code uses // comments.; Vendor header guard macro does not match the guard name.
+edma/edma_Z4_2/src/edma_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+emios/emios_Z2_3/src/emios_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+emios/emios_Z4_1/src/emios.c	-Wno-comment	Vendor code uses // comments.
+emios/emios_Z4_1/src/emios_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+emios/emios_Z4_2/src/emios_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+enet_rmii_udp/enet_rmii_udp_Z2_3/src/enet_rmii_udp_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+enet_rmii_udp/enet_rmii_udp_Z4_1/src/ENET_UDP_Driver.c	-Wno-comment -Wno-bitfield-constant-conversion	Vendor code uses // comments.; Vendor code assigns a constant that does not fit the bit-field.
+enet_rmii_udp/enet_rmii_udp_Z4_1/src/enet_rmii_udp_Z4_1.c	-Wno-comment -Wno-unterminated-string-initialization	Vendor code uses // comments.; Vendor code initializes a char array without room for the terminator.
+enet_rmii_udp/enet_rmii_udp_Z4_1/src/mode.c	-Wno-comment	Vendor code uses // comments.
+enet_rmii_udp/enet_rmii_udp_Z4_2/src/enet_rmii_udp_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+flash_rw/flash_rw_Z2_3/src/flash_rw_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+flash_rw/flash_rw_Z4_1/src/flash_rw_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+flash_rw/flash_rw_Z4_2/src/flash_rw_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+flexcan_dma_receive/flexcan_dma_receive_Z4_0/src/can.c	-Wno-comment	Vendor code uses // comments.
+flexcan_dma_receive/flexcan_dma_receive_Z4_0/src/edma.c	-Wno-comment -Wno-header-guard	Vendor code uses // comments.; Vendor header guard macro does not match the guard name.
+flexcan_dma_receive/flexcan_dma_receive_Z4_0/src/main_Z4_0.c	-Wno-comment -Wno-unused-but-set-variable -Wno-header-guard	Vendor code uses // comments.; Vendor code sets a variable it does not read.; Vendor header guard macro does not match the guard name.
+flexcan_receive/flexcan_receive_Z4_0/src/can.c	-Wno-comment	Vendor code uses // comments.
+flexcan_receive/flexcan_receive_Z4_0/src/main_Z4_0.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+flexcan_transmit/flexcan_transmit_Z4_0/src/can.c	-Wno-comment	Vendor code uses // comments.
+flexcan_transmit/flexcan_transmit_Z4_0/src/main_Z4_0.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+hello/hello_Z2_3/src/hello_Z2_3.c	-std=gnu89	Includes project.h, which uses a // comment.
+hello/hello_Z4_1/src/clk.c	-std=gnu89	Includes clk.h, which includes project.h and its // comment.
+hello/hello_Z4_1/src/hello_Z4_1.c	-std=gnu89	Includes project.h, which uses a // comment.
+hello/hello_Z4_1/src/platform_inits.c	-std=gnu89	Includes project.h and uses GNU asm.
+hello/hello_Z4_2/src/hello_Z4_2.c	-std=gnu89	Includes project.h, which uses a // comment.
+hello_pll/hello_pll_Z2_3/src/hello+pll_Z2_3.c	-Wno-comment	Vendor code uses // comments.
+hello_pll/hello_pll_Z4_1/src/clk.c	-Wno-comment	Vendor code uses // comments.
+hello_pll/hello_pll_Z4_1/src/hello+pll_Z4_1.c	-Wno-comment	Vendor code uses // comments.
+hello_pll/hello_pll_Z4_2/src/hello+pll_Z4_2.c	-Wno-comment	Vendor code uses // comments.
+hello_pll_interrupt/hello_pll_interrupt_Z2_3/src/gpio.c	-Wno-comment	Vendor code uses // comments.
+hello_pll_interrupt/hello_pll_interrupt_Z2_3/src/hello+pll+interrupt_Z2_3.c	-Wno-comment	Vendor code uses // comments.
+hello_pll_interrupt/hello_pll_interrupt_Z2_3/src/pit.c	-Wno-comment -Wno-bitfield-constant-conversion	Vendor code uses // comments.; Vendor code assigns a constant that does not fit the bit-field.
+hello_pll_interrupt/hello_pll_interrupt_Z4_1/src/gpio.c	-Wno-comment	Vendor code uses // comments.
+hello_pll_interrupt/hello_pll_interrupt_Z4_1/src/hello+pll+interrupt_Z4_1.c	-Wno-comment -Wno-bitfield-constant-conversion	Vendor code uses // comments.; Vendor code assigns a constant that does not fit the bit-field.
+hello_pll_interrupt/hello_pll_interrupt_Z4_1/src/pit.c	-Wno-comment -Wno-bitfield-constant-conversion	Vendor code uses // comments.; Vendor code assigns a constant that does not fit the bit-field.
+hello_pll_interrupt/hello_pll_interrupt_Z4_2/src/gpio.c	-Wno-comment	Vendor code uses // comments.
+hello_pll_interrupt/hello_pll_interrupt_Z4_2/src/hello+pll+interrupt_Z4_2.c	-Wno-comment	Vendor code uses // comments.
+hello_pll_interrupt/hello_pll_interrupt_Z4_2/src/pit.c	-Wno-comment -Wno-bitfield-constant-conversion	Vendor code uses // comments.; Vendor code assigns a constant that does not fit the bit-field.
+i2c/i2c_Z2_3/src/i2c_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+i2c/i2c_Z4_1/src/i2c.c	-Wno-comment -Wno-empty-body	Vendor code uses // comments.; Vendor code has an empty loop body.
+i2c/i2c_Z4_1/src/i2c_Z4_1.c	-Wno-comment	Vendor code uses // comments.
+i2c/i2c_Z4_2/src/i2c_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+linflexd_lin/linflexd_lin_Z2_3/src/linflexd_lin_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+linflexd_lin/linflexd_lin_Z4_1/src/linflexd_lin.c	-Wno-comment	Vendor code uses // comments.
+linflexd_lin/linflexd_lin_Z4_1/src/linflexd_lin_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+linflexd_lin/linflexd_lin_Z4_2/src/linflexd_lin_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+linflexd_uart/linflexd_uart_Z2_3/src/linflexd_uart_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+linflexd_uart/linflexd_uart_Z4_1/src/linflexd_uart.c	-Wno-comment	Vendor code uses // comments.
+linflexd_uart/linflexd_uart_Z4_1/src/linflexd_uart_Z4_1.c	-Wno-comment	Vendor code uses // comments.
+linflexd_uart/linflexd_uart_Z4_2/src/linflexd_uart_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+lp_stop/lp_stop_Z2_3/src/lp_stop_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+lp_stop/lp_stop_Z4_1/src/lp_stop_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+lp_stop/lp_stop_Z4_2/src/lp_stop_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+reg_protection/reg_protection_Z2_3/src/reg_protection_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+reg_protection/reg_protection_Z4_1/src/reg_protection_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable -Wno-ignored-attributes	Vendor code uses // comments.; Vendor code sets a variable it does not read.; Vendor code places a section attribute where clang ignores it.
+reg_protection/reg_protection_Z4_2/src/reg_protection_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+sema4/sema4_Z2_3/src/sema4_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+sema4/sema4_Z4_1/src/gpio.c	-Wno-comment	Vendor code uses // comments.
+sema4/sema4_Z4_1/src/sema4_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+sema4/sema4_Z4_2/src/gpio.c	-Wno-comment	Vendor code uses // comments.
+sema4/sema4_Z4_2/src/sema4_Z4_2.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+smpu/smpu_Z4_0/src/main_Z4_0.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+smpu/smpu_Z4_0/src/smpu.c	-Wno-comment	Vendor code uses // comments.
+spi/spi_Z2_3/src/spi_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+spi/spi_Z4_1/src/spi.c	-Wno-comment	Vendor code uses // comments.
+spi/spi_Z4_1/src/spi_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable	Vendor code uses // comments.; Vendor code sets a variable it does not read.
+spi/spi_Z4_2/src/spi_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+spi_dma/spi_dma_Z2_3/src/spi_dma_Z2_3.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.
+spi_dma/spi_dma_Z4_1/src/edma.c	-Wno-comment -Wno-header-guard	Vendor code uses // comments.; Vendor header guard macro does not match the guard name.
+spi_dma/spi_dma_Z4_1/src/spi.c	-Wno-comment	Vendor code uses // comments.
+spi_dma/spi_dma_Z4_1/src/spi_dma_Z4_1.c	-Wno-comment -Wno-unused-but-set-variable -Wno-header-guard	Vendor code uses // comments.; Vendor code sets a variable it does not read.; Vendor header guard macro does not match the guard name.
+spi_dma/spi_dma_Z4_2/src/spi_dma_Z4_2.c	-Wno-unused-but-set-variable	Vendor code sets a variable it does not read.

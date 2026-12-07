@@ -122,7 +122,7 @@
 
 #ifndef _MPC5748G_H_
 #define _MPC5748G_H_
-#include "typedefs.h"
+#include <typedefs.h>
 #ifdef __cplusplus
 extern "C" {
 #endif

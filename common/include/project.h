@@ -12,7 +12,7 @@
 
 /************************************ File Includes *************************************/
 
-#include "MPC5748G.h"  /* Cut 2 MPC5748G header */
+#include <MPC5748G.h>  /* Cut 2 MPC5748G header */
 
 #ifndef PROJECT_H_
 #define PROJECT_H_
@@ -21,7 +21,7 @@
 
 
 /************************************** Constants ***************************************/
-#include "typedefs.h"
+#include <typedefs.h>
 
 #define SYSTEM_CLOCK 	 80000000		// 80MHz set flash wait states to 3ws
 #define DMA_TRANSFER_SIZE 10

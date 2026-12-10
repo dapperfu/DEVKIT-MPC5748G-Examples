@@ -18,8 +18,7 @@ LAYOUT="$3"
 FIELD="$4"
 
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-MAP="${ROOT}/mk/cores.txt"
-CC_DEFAULT="/opt/e200-toolchain/bin/powerpc-unknown-eabi-clang"
+MAP="${ROOT}/make/cores.txt"
 
 line=""
 while IFS= read -r row; do
@@ -86,14 +85,6 @@ case "$float" in
         ;;
 esac
 
-# This clang accepts -mcpu=e200z210n3 and then rejects every opcode: its
-# MPC5748G instruction reference records none for that name. e200z4251n3 is
-# the n3 CPU whose VLE opcodes are recorded. Soft-float keeps the e200z2 ABI
-# (no hardware floating point). The core map still names the core e200z210n3.
-if [ "$cpu" = "e200z210n3" ]; then
-    cpu=e200z4251n3
-fi
-
 case "$kind" in
     singleelf) single=1; outname=combined ;;
     *) single=0; outname="core${CORE}" ;;
@@ -118,7 +109,7 @@ asm_hw=""
 if [ "$kind" = "core" ]; then
     asm_hw="-DHW_INIT"
 fi
-asmflags="-x assembler-with-cpp -Wall -g -O0 -ffunction-sections -fdata-sections --no-default-config ${asm_hw} ${defs} -include ${ROOT}/cmake/powerpc-regnames.h"
+asmflags="-x assembler-with-cpp -Wall -g -O0 -ffunction-sections -fdata-sections --no-default-config ${asm_hw} ${defs} -include ${ROOT}/make/powerpc-regnames.h"
 
 includes="-I${ROOT}/${dir}/include"
 if [ -d "${ROOT}/common/include/${famdir}" ]; then

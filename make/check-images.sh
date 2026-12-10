@@ -5,7 +5,7 @@
 set -eu
 
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-map="${root}/mk/cores.txt"
+map="${root}/make/cores.txt"
 fail=0
 
 examples=$(mktemp "${root}/build/examples.XXXXXX")
@@ -33,6 +33,15 @@ while IFS= read -r row; do
 done < "$map"
 
 awk '{ if (!seen[$1]++) print $1, $2 }' "$kinds" > "$examples"
+
+only="${1:-}"
+if [ -n "$only" ]; then
+    grep -E "^${only} " "$examples" > "${examples}.one" || {
+        printf 'no example %s in the core map\n' "$only" >&2
+        exit 1
+    }
+    mv "${examples}.one" "$examples"
+fi
 
 while read -r example kind; do
     s19="${root}/build/${example}/${example}_flash.s19"

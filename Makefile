@@ -1,34 +1,19 @@
-# Build every MPC5748G example for all three cores, then merge.
+# Build every MPC5748G example. Flash is per example, not from this file.
 
-REPO_ROOT := ${abspath ${dir ${lastword ${MAKEFILE_LIST}}}}
+REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-.DEFAULT_GOAL := build
-
-.PHONY: clean run test format lint help
-
-include ${REPO_ROOT}/mk/examples.mk
-
-clean:
-	rm -rf ${REPO_ROOT}/build
-
-run: build
-	${REPO_ROOT}/mk/run.sh
-
-test: build
-	${REPO_ROOT}/mk/check-images.sh
-
-format:
-	${REPO_ROOT}/mk/format.sh
-
-lint:
-	${REPO_ROOT}/mk/lint.sh
+include $(REPO_ROOT)/make/toolchain.mk
+include $(REPO_ROOT)/make/subdirs.mk
 
 help:
 	@printf '%s\n' \
-	  'build    compile every core and merge S-record and HEX images' \
-	  'clean    remove build/' \
-	  'run      build, then flash when MPC5748G_FLASH_CMD is set' \
-	  'test     check each merged flash image for every core' \
-	  'format   check clang-format on files this build adds' \
-	  'lint     run cppcheck MISRA on files this build adds' \
-	  'help     print this list'
+	  'all              build every example (default)' \
+	  'clean            remove build/' \
+	  'test             build, then check merged flash images' \
+	  'list             print example names' \
+	  'check-toolchain  verify the LLVM e200 tools and compile a probe' \
+	  'format           check clang-format on files this build adds' \
+	  'lint             run cppcheck MISRA on files this build adds' \
+	  'help             print this list' \
+	  'make -C <example> flash   program that example with opensda' \
+	  'V=1              print full tool commands'

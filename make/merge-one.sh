@@ -14,12 +14,12 @@ fi
 example="$1"
 layout="$2"
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-map="${root}/mk/cores.txt"
-
-if [ -n "${OBJCOPY:-}" ]; then
-    objcopy="$OBJCOPY"
-else
-    objcopy="/opt/e200-toolchain/bin/powerpc-unknown-eabi-llvm-objcopy"
+map="${root}/make/cores.txt"
+objcopy="powerpc-unknown-eabi-llvm-objcopy"
+if ! command -v "$objcopy" >/dev/null 2>&1; then
+    printf 'Missing LLVM e200 EABI tool: %s\n' "$objcopy" >&2
+    printf 'Put the LLVM e200 EABI toolchain bin directory on PATH.\n' >&2
+    exit 1
 fi
 
 kind=""
@@ -74,8 +74,11 @@ done
 
 s19="${out}/${example}_${layout}.s19"
 hex="${out}/${example}_${layout}.hex"
+bin="${out}/${example}_${layout}.bin"
 # shellcheck disable=SC2086
 srec_cat $inputs -o "$s19" -motorola
 # shellcheck disable=SC2086
 srec_cat $inputs -o "$hex" -intel
-printf '%s\n%s\n' "$s19" "$hex"
+# shellcheck disable=SC2086
+srec_cat $inputs -o "$bin" -binary
+printf '%s\n%s\n%s\n' "$s19" "$hex" "$bin"

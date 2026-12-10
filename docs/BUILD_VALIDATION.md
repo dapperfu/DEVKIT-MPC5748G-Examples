@@ -4,7 +4,7 @@ This checkout is **DEVKIT-MPC5748G-Examples** for the **MPC5748G** (two e200z4 c
 
 | Item | Value |
 | --- | --- |
-| Git commits | `4813c4b` Make tree, `9a2085a` Eclipse removal, `5058c64` CMake removal, `cd7c90e` READMEs, plus the commit that adds this file |
+| Git commits | `4813c4b` Make tree, `9a2085a` Eclipse removal, `5058c64` CMake removal, `cd7c90e` READMEs, `a24b09b` gitignore and this report |
 | Compiler | `powerpc-unknown-eabi-clang` 24.0.0git (`70158ca7a5f5d39a82010a00dd68ca377505f6f9`), on `PATH` |
 | Linker / objcopy | `powerpc-unknown-eabi-ld.lld`, `powerpc-unknown-eabi-llvm-objcopy` |
 | opensda | 0.1.0 (`opensda flash --verify`, `opensda verify`) |

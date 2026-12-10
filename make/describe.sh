@@ -91,6 +91,17 @@ case "$kind" in
 esac
 
 defs="-DMPC574xG -DTURN_ON_CPU0 -DTURN_ON_CPU1 -DTURN_ON_CPU2 -DDEBUG_SECONDARY_CORES"
+case "$EXAMPLE" in
+    freertos|freertos_*|devkit_can|devkit_tcp)
+        defs="${defs} -DCORE_INDEX=${CORE}"
+        case "$EXAMPLE" in
+            freertos_roundrobin) defs="${defs} -DAPP_ID=2" ;;
+            freertos_pcp) defs="${defs} -DAPP_ID=3" ;;
+            freertos_benchmark) defs="${defs} -DAPP_ID=4" ;;
+            *) defs="${defs} -DAPP_ID=0" ;;
+        esac
+        ;;
+esac
 if [ "$LAYOUT" = "flash" ]; then
     defs="${defs} -DSTART_FROM_FLASH"
     lddefs="-DLAYOUT_FLASH=1 -DFLASH_ORG=${flash} -DSRAM_BASE=${sram} -DSINGLEELF=${single}"
@@ -116,6 +127,12 @@ if [ -d "${ROOT}/common/include/${famdir}" ]; then
     includes="${includes} -I${ROOT}/common/include/${famdir}"
 fi
 includes="${includes} -I${ROOT}/common/include"
+case "$EXAMPLE" in
+    freertos|freertos_*|devkit_can|devkit_tcp)
+        cflags="-std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-unused-function -ffreestanding -fno-builtin -g -O0 -ffunction-sections -fdata-sections -fsigned-char --no-default-config -isystem /opt/e200-toolchain/lib/llvm/lib/clang/24/include ${defs}"
+        includes="${includes} -I${ROOT}/common/freertos/libc -I${ROOT}/common/freertos -I${ROOT}/third_party/FreeRTOS-Kernel/include"
+        ;;
+esac
 
 mkdir -p "${ROOT}/build"
 list=$(mktemp "${ROOT}/build/describe.XXXXXX")
@@ -124,6 +141,13 @@ trap 'rm -f "$list"' EXIT
 if [ -d "${ROOT}/${dir}/src" ]; then
     find "${ROOT}/${dir}/src" -type f \( -name '*.c' -o -name '*.S' \) >> "$list"
 fi
+case "$EXAMPLE" in
+    freertos|freertos_*|devkit_can|devkit_tcp)
+        find "${ROOT}/common/freertos" -type f \( -name '*.c' -o -name '*.S' \) >> "$list"
+        find "${ROOT}/third_party/FreeRTOS-Kernel" -maxdepth 1 -type f -name '*.c' >> "$list"
+        printf '%s\n' "${ROOT}/third_party/FreeRTOS-Kernel/portable/MemMang/heap_4.c" >> "$list"
+        ;;
+esac
 if [ -d "${ROOT}/${dir}/Project_Settings/Startup_Code" ]; then
     find "${ROOT}/${dir}/Project_Settings/Startup_Code" -type f -name '*.S' >> "$list"
 fi

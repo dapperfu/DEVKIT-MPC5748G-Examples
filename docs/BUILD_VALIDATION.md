@@ -45,5 +45,5 @@ Flash column is the dry-run of `make -n flash` from the example directory. It is
 
 - Core 2 is an e200z2 soft-float core (`e200z210n3` in `make/cores.txt`). This clang accepts that `-mcpu` name and then rejects VLE opcodes. `make/mpc5748g.mk` compiles and links it as `-mcpu=e200z4251n3 -mvle -msoft-float`. The ABI stays soft-float.
 - No Rust examples are in the tracked tree.
-- `DEVKIT-MPC5748G/` is an untracked NXP sample drop (Eclipse, PowerShell, safe-RTOS, lwIP). It was not modified and is not part of the Make build.
+- Firmware that arrived under `DEVKIT-MPC5748G/samples/` is now a set of top-level examples (`devkit_startup`, `devkit_can`, `devkit_tcp`, and the `freertos_*` samples). They build with `powerpc-unknown-eabi-clang`. Board PDFs remain under `DEVKIT-MPC5748G/doc/`.
 - OpenSDA erases the MPC code-flash module on program. The repository Makefile refuses `make flash` so it cannot program every example in one step.

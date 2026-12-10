@@ -44,11 +44,30 @@ FAMDIR := $(MAP_FAMILY)
 endif
 
 DEFS := -DMPC574xG -DTURN_ON_CPU0 -DTURN_ON_CPU1 -DTURN_ON_CPU2 -DDEBUG_SECONDARY_CORES
+ifneq ($(filter freertos freertos_% devkit_can devkit_tcp,$(EXAMPLE)),)
+DEFS += -DCORE_INDEX=$(CORE)
+ifeq ($(EXAMPLE),freertos_roundrobin)
+DEFS += -DAPP_ID=2
+else ifeq ($(EXAMPLE),freertos_pcp)
+DEFS += -DAPP_ID=3
+else ifeq ($(EXAMPLE),freertos_benchmark)
+DEFS += -DAPP_ID=4
+else
+DEFS += -DAPP_ID=0
+endif
+endif
 FLASH_DEFS := $(DEFS) -DSTART_FROM_FLASH
 RAM_DEFS := $(DEFS)
 
 CSTD := -std=c89 -Wall -Wextra -Werror -ffreestanding -fno-builtin -g -O0 \
 	-ffunction-sections -fdata-sections -fsigned-char --no-default-config
+
+ifneq ($(filter freertos freertos_% devkit_can devkit_tcp,$(EXAMPLE)),)
+CSTD := -std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
+	-ffreestanding -fno-builtin -g -O0 -ffunction-sections -fdata-sections \
+	-fsigned-char --no-default-config \
+	-isystem /opt/e200-toolchain/lib/llvm/lib/clang/24/include
+endif
 
 FLASH_CFLAGS := $(CSTD) $(FLASH_DEFS)
 RAM_CFLAGS := $(CSTD) $(RAM_DEFS)
@@ -68,6 +87,10 @@ ifneq ($(wildcard $(REPO_ROOT)/common/include/$(FAMDIR)),)
 INCLUDES += -I$(REPO_ROOT)/common/include/$(FAMDIR)
 endif
 INCLUDES += -I$(REPO_ROOT)/common/include
+ifneq ($(filter freertos freertos_% devkit_can devkit_tcp,$(EXAMPLE)),)
+INCLUDES += -I$(REPO_ROOT)/common/freertos/libc -I$(REPO_ROOT)/common/freertos \
+	-I$(REPO_ROOT)/third_party/FreeRTOS-Kernel/include
+endif
 
 ifeq ($(KIND),singleelf)
 SINGLEELF := 1
